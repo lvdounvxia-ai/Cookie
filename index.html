@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>绿家小猪厨房</title>
+    <link rel="stylesheet" href="styles.css?v=20260628-update-youcu-egg-rich-sauce" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-kitchen" viewBox="0 0 24 24">
+        <path d="M6.5 12.5h11v2.8a4.7 4.7 0 0 1-4.7 4.7h-1.6a4.7 4.7 0 0 1-4.7-4.7v-2.8Z" />
+        <path d="M4.5 12.5h15" />
+        <path d="M8 9.4c-.9-.8-.9-1.7 0-2.6" />
+        <path d="M12 9.4c-.9-.8-.9-1.7 0-2.6" />
+        <path d="M16 9.4c-.9-.8-.9-1.7 0-2.6" />
+      </symbol>
+      <symbol id="icon-cart" viewBox="0 0 24 24">
+        <path d="M3.5 4.5h2l2.1 10.3a2 2 0 0 0 2 1.6h6.9a2 2 0 0 0 1.9-1.4l1.2-4.6H7" />
+        <path d="M9.5 20a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2Z" />
+        <path d="M17 20a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2Z" />
+      </symbol>
+      <symbol id="icon-cutlery" viewBox="0 0 24 24">
+        <path d="M7 3v8" />
+        <path d="M4.8 3v3.2a2.2 2.2 0 0 0 4.4 0V3" />
+        <path d="M7 11v10" />
+        <path d="M16.5 3v18" />
+        <path d="M16.5 3c2.2 1.4 3.3 3.4 3.2 6 0 1.8-1.3 3.2-3.2 3.2" />
+      </symbol>
+      <symbol id="icon-receipt" viewBox="0 0 24 24">
+        <path d="M6 3h12v18l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2L6 21V3Z" />
+        <path d="M9 8h6" />
+        <path d="M9 12h6" />
+        <path d="M9 16h4" />
+      </symbol>
+    </svg>
+
+    <main class="phone-shell">
+      <section class="screen is-active" id="menu-screen" aria-label="点餐">
+        <header class="hero">
+          <div class="brand-mark" aria-hidden="true">
+            <svg><use href="#icon-kitchen"></use></svg>
+          </div>
+          <h1>绿家小猪厨房</h1>
+          <p>温暖如家的私房味道</p>
+        </header>
+
+        <nav class="category-tabs" id="category-tabs" aria-label="菜品分类"></nav>
+        <section class="menu-list" id="menu-list" aria-live="polite"></section>
+      </section>
+
+      <section class="screen" id="orders-screen" aria-label="订单">
+        <header class="orders-header">
+          <h1>我的订单</h1>
+        </header>
+        <section class="orders-list" id="orders-list" aria-live="polite"></section>
+      </section>
+
+      <div class="cart-bar" id="cart-bar" aria-label="购物车">
+        <button class="cart-open" id="cart-open" type="button" aria-label="打开购物车">
+          <span class="cart-icon">
+            <svg aria-hidden="true"><use href="#icon-cart"></use></svg>
+            <b id="cart-count">0</b>
+          </span>
+          <span class="cart-total" id="cart-total">¥0</span>
+        </button>
+        <button class="checkout-pill" id="quick-checkout" type="button">确认下单</button>
+      </div>
+
+      <nav class="bottom-tabs" aria-label="主导航">
+        <button class="bottom-tab is-active" type="button" data-tab="menu">
+          <svg aria-hidden="true"><use href="#icon-cutlery"></use></svg>
+          <b>点餐</b>
+        </button>
+        <button class="bottom-tab" type="button" data-tab="orders">
+          <svg aria-hidden="true"><use href="#icon-receipt"></use></svg>
+          <b>订单</b>
+        </button>
+      </nav>
+    </main>
+
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+    <aside class="cart-sheet" id="cart-sheet" aria-label="购物车" aria-hidden="true">
+      <div class="sheet-handle"></div>
+      <header>
+        <div>
+          <p>本次点单</p>
+          <h2 id="sheet-summary">0 道菜</h2>
+        </div>
+        <button class="ghost-button" id="clear-cart" type="button">清空</button>
+      </header>
+      <section class="cart-items" id="cart-items"></section>
+      <button class="sheet-checkout" id="sheet-checkout" type="button">确认下单 · ¥0</button>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=20260628-update-youcu-egg-rich-sauce"></script>
+  </body>
+</html>
